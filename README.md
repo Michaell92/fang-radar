@@ -34,5 +34,3 @@ Nearby rescans deliberately do not sweep ordinary bars, pubs, cafés, or restaur
 Copy `.env.example` to `.env` and set `VITE_RADAR_API_BASE_URL` when the backend is available. Leaving it empty keeps the direct prototype providers active. The expected endpoints and payloads are described in [the backend contract](docs/backend-contract.md).
 
 The public OpenStreetMap search and proximity services are suitable for lightweight prototype use. A production deployment should proxy or replace them through the configured backend, with caching and appropriate service limits.
-
-All vampire signals are fictional. The prototype does not send or store the hunter's live position.
