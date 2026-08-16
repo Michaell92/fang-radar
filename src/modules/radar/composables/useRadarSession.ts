@@ -1,9 +1,8 @@
-import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 
 import { featuredCities, searchCities } from '../services/citySearchService'
 import { placeCandidateToSpot } from '../services/placeSpotService'
 import { radarGateway } from '../services/radarGateway'
-import { generateRadarSpots } from '../services/spotGenerationService'
 import { loadLastCity, loadUserSpots, saveLastCity, saveUserSpots } from '../services/spotRepository'
 import { buildTrail, fallbackHunterLocation } from '../services/trailService'
 import type {
@@ -19,7 +18,7 @@ import type {
 export function useRadarSession() {
   /* === City & Signal State === */
   const selectedCity = ref<City>(loadLastCity() ?? featuredCities[0])
-  const generatedSpots = shallowRef<HuntingSpot[]>(generateRadarSpots(selectedCity.value))
+  const generatedSpots = shallowRef<HuntingSpot[]>([])
   const savedSpots = shallowRef<HuntingSpot[]>(loadUserSpots())
   const selectedSpotId = ref<string | null>(null)
   const activeTrail = shallowRef<Trail | null>(null)
@@ -115,13 +114,12 @@ export function useRadarSession() {
   function selectCity(city: City): void {
     selectedCity.value = city
     saveLastCity(city)
-    generatedSpots.value = generateRadarSpots(city)
+    generatedSpots.value = []
     hunterPosition.value = fallbackHunterLocation(city.location)
     locationState.value = 'fallback'
     clearSelection()
     placeResults.value = []
-    pulseScan()
-    showToast(`${city.name} sector calibrated`)
+    void rescanNearby(city.location, 3_000)
   }
 
   /* === Place Search & Nearby Discovery === */
@@ -319,6 +317,10 @@ export function useRadarSession() {
     nearbyScanController?.abort()
     window.clearTimeout(scanTimer)
     window.clearTimeout(toastTimer)
+  })
+
+  onMounted(() => {
+    void rescanNearby(selectedCity.value.location, 3_000)
   })
 
   return {
