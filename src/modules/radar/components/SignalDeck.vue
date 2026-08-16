@@ -130,7 +130,7 @@ const emit = defineEmits<{
 .signal-card__copy strong,
 .signal-card__copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .signal-card__copy strong { font: 500 11px/1.25 var(--font-display); letter-spacing: 0.035em; }
-.signal-card__copy small { margin-top: 4px; font-size: 7px; letter-spacing: 0.11em; text-transform: uppercase; color: #746a68; }
+.signal-card__copy small { margin-top: 4px; font-size: 7px; letter-spacing: 0.11em; text-transform: uppercase; color: #837976; }
 
 .signal-card__meter {
   display: flex;

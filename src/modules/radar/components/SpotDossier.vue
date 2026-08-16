@@ -240,10 +240,10 @@ const compactAddress = computed(() => props.spot.notes?.split(',').slice(0, 3).j
     display: flex;
     justify-content: space-between;
     margin-right: 33px;
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.19em;
     text-transform: uppercase;
-    color: #6c6260;
+    color: #7d7270;
 }
 
 .dossier-sigil {
@@ -305,7 +305,7 @@ h2 {
     font-size: 8px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #786e6b;
+    color: #897e7a;
 }
 .signal-strength div {
     display: flex;
@@ -338,8 +338,8 @@ h2 {
 }
 .dossier-flavor span {
     display: block;
-    color: #765654;
-    font-size: 7px;
+    color: #896562;
+    font-size: 8px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
 }
@@ -356,10 +356,10 @@ h2 {
 }
 .evidence-block p {
     margin: 0 0 10px;
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #675e5c;
+    color: #796f6c;
 }
 .evidence-block ul {
     display: grid;
@@ -399,10 +399,10 @@ h2 {
     display: block;
 }
 .trail-summary__heading small {
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #7e625f;
+    color: #91736f;
 }
 .trail-summary__heading strong {
     margin-top: 4px;
@@ -433,10 +433,10 @@ h2 {
     display: block;
 }
 .trail-metrics small {
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #665d5b;
+    color: #786e6b;
 }
 .trail-metrics strong {
     margin-top: 5px;
@@ -457,15 +457,15 @@ h2 {
     gap: 15px;
 }
 .dossier-meta span {
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #5e5755;
+    color: #746a67;
 }
 .dossier-meta strong {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 0.08em;
-    color: #8d807c;
+    color: #a0938e;
     font-weight: 400;
 }
 
@@ -518,9 +518,9 @@ h2 {
     display: block;
     margin: 13px auto 0;
     border: 0;
-    color: #665d5b;
+    color: #786e6b;
     background: transparent;
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     cursor: pointer;

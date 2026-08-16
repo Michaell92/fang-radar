@@ -147,6 +147,21 @@ function trailAsGeoJson(): Feature<LineString> {
 }
 
 /* === Layer Setup === */
+function improveBaseMapLabelContrast(): void {
+    if (!map) return;
+
+    for (const layer of map.getStyle().layers ?? []) {
+        if (layer.type !== 'symbol' || !layer.layout?.['text-field']) continue;
+        if (layer.id.startsWith('place_')) {
+            map.setPaintProperty(layer.id, 'text-color', '#747474');
+        } else if (layer.id === 'highway_name_other') {
+            map.setPaintProperty(layer.id, 'text-color', '#5c5959');
+        } else if (layer.id === 'highway_name_motorway') {
+            map.setPaintProperty(layer.id, 'text-color', '#6c6969');
+        }
+    }
+}
+
 function installRadarLayers(): void {
     if (!map) return;
 
@@ -505,6 +520,7 @@ function initializeMap(): void {
         'bottom-left',
     );
     map.on('load', () => {
+        improveBaseMapLabelContrast();
         installRadarLayers();
         emitViewport();
         emit('ready');
